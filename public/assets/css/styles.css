@@ -1,0 +1,442 @@
+body {
+    background: linear-gradient(to bottom, #f8fafc 0%, #dbeafe 100%);
+    color: #22223b;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+header, footer {
+    background: transparent;
+    color: #22223b;
+    padding: 20px;
+    text-align: center;
+}
+
+nav {
+    background: transparent;
+    padding: 10px;
+}
+
+.nav-horizontal {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: flex-end;
+    background: transparent;
+    border-bottom: none;
+}
+
+.nav-horizontal li {
+    margin: 0 10px;
+}
+
+.nav-horizontal a {
+    display: block;
+    padding: 14px 20px;
+    text-decoration: none;
+    color: #3a86ff;
+    font-weight: bold;
+    transition: background 0.3s, color 0.3s;
+    border-radius: 5px;
+}
+
+.nav-horizontal a:hover {
+    background: #e0e7ef;
+    color: #ffbe0b;
+}
+
+h1, h2, h3 {
+    color: #3a86ff;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+.button {
+    background-color: #3a86ff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.button:hover {
+    background-color: #ffbe0b;
+    color: #22223b;
+}
+
+.gallery img {
+    width: 100%;
+    height: auto;
+    margin: 10px 0;
+}
+
+.feedback-form {
+    background-color: #f1f5f9;
+    padding: 20px;
+    border-radius: 5px;
+    color: #22223b;
+}
+
+.search-bar {
+    margin: 20px 0;
+}
+
+.search-bar input[type="text"] {
+    width: 80%;
+    padding: 10px;
+    border: 1px solid #3a86ff;
+    border-radius: 5px;
+    background: #e0e7ef;
+    color: #22223b;
+}
+
+.search-bar button {
+    padding: 10px;
+    background-color: #3a86ff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.search-bar button:hover {
+    background-color: #ffbe0b;
+    color: #22223b;
+}
+
+/* Social Links */
+.social-links .social-link {
+    color: #3a86ff;
+    background: linear-gradient(90deg, #e0e7ef 0%, #bde0fe 100%);
+    padding: 8px 16px;
+    border-radius: 5px;
+    margin: 0 2px;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+    display: inline-block;
+    font-weight: bold;
+}
+
+.social-links .social-link:hover {
+    background: #ffbe0b;
+    color: #22223b;
+}
+
+.social-links .facebook i { color: #4267B2; }
+.social-links .instagram i { color: #E1306C; }
+.social-links .tiktok i { color: #000; }
+.social-links .youtube i { color: #FF0000; }
+
+/* Footer */
+.footer-content {
+    background: linear-gradient(90deg, #bde0fe 0%, #a2d2ff 100%);
+    color: #22223b;
+    padding: 20px;
+    text-align: center;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.footer-content p {
+    margin: 8px 0;
+}
+
+/* Add to your styles.css */
+.back-to-ministry {
+    display: inline-block;
+    background-color: #3a86ff;      /* Accent blue for contrast */
+    color: #fff;                    /* White text for readability */
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 20px 0;
+    transition: background 0.3s, color 0.3s;
+}
+
+.back-to-ministry:hover {
+    background-color: #ffbe0b;      /* Accent yellow on hover */
+    color: #22223b;                 /* Dark text for contrast */
+}
+
+
+
+.button,
+.feedback-form button[type="submit"] {
+    background-color: #3a86ff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+
+.button:hover,
+.feedback-form button[type="submit"]:hover {
+    background-color: #ffbe0b;
+    color: #22223b;
+}
+
+    .service-card {
+        border: 1px solid #bde0fe;
+        border-radius: 8px;
+        padding: 16px;
+        margin: 16px 0;
+        box-shadow: 0 2px 8px #e0e7ef;
+        background: linear-gradient(90deg, #f8fafc 0%, #dbeafe 100%);
+        color: #22223b;
+    }
+    .delete-btn {
+        background: #3a86ff;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        padding: 4px 14px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s, color 0.3s;
+    }
+    .delete-btn:hover {
+        background: #ffbe0b;
+        color: #22223b;
+    }
+
+    
+    body { 
+        font-family: 'Segoe UI', Arial, sans-serif; 
+        background: linear-gradient(to bottom, #f8fafc 0%, #dbeafe 100%);
+    }
+    .feedback-container { 
+        max-width: 800px; 
+        margin: 40px auto; 
+        background: #fff; 
+        border-radius: 10px; 
+        box-shadow: 0 2px 12px #bde0fe; 
+        padding: 32px; 
+    }
+    h1 { 
+        color: #3a86ff; 
+        text-align: center; 
+        margin-bottom: 32px; 
+    }
+    .feedback-list { 
+        list-style: none; 
+        padding: 0; 
+    }
+    .feedback-item {
+        border-left: 5px solid #3a86ff;
+        background: #e0e7ef;
+        margin-bottom: 24px;
+        padding: 20px 24px;
+        border-radius: 6px;
+        box-shadow: 0 1px 4px #bde0fe;
+        transition: box-shadow 0.2s;
+    }
+    .feedback-item:hover { 
+        box-shadow: 0 4px 16px #a2d2ff; 
+    }
+    .feedback-header { 
+        display: flex; 
+        justify-content: space-between; 
+        align-items: center; 
+        margin-bottom: 8px; 
+    }
+    .feedback-name { 
+        font-weight: bold; 
+        color: #22223b; 
+    }
+    .feedback-date { 
+        color: #888; 
+        font-size: 0.95em; 
+    }
+    .feedback-message { 
+        color: #22223b; 
+        margin-top: 8px; 
+        white-space: pre-line; 
+    }
+
+
+    /* Add to your styles.css */
+.admin-dashboard-list {
+    list-style: none;
+    padding: 0;
+    margin: 32px 0 32px 40px; /* left margin for alignment */
+    max-width: 400px;
+}
+
+.admin-dashboard-list li {
+    margin-bottom: 18px;
+}
+
+.admin-dashboard-list a {
+    display: block;
+    background: linear-gradient(90deg, #3a86ff 0%, #bde0fe 100%);
+    color: #22223b;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 16px 24px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #e0e7ef;
+    transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+    text-align: left; /* align text to the left */
+    font-size: 1.1em;
+}
+
+.admin-dashboard-list a:hover {
+    background: linear-gradient(90deg, #ffbe0b 0%, #3a86ff 100%);
+    color: #22223b;
+    box-shadow: 0 4px 16px #bde0fe;
+}
+
+
+/* Themed action buttons for admin pages */
+.admin-action-btn,
+.admin-edit-btn,
+.admin-save-btn,
+.admin-cancel-btn,
+.admin-delete-btn {
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 22px;
+    cursor: pointer;
+    margin: 6px 4px;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Primary action (Save/Edit) */
+.admin-action-btn,
+.admin-edit-btn,
+.admin-save-btn {
+    background: linear-gradient(90deg, #3a86ff 0%, #bde0fe 100%);
+    color: #22223b;
+}
+
+.admin-action-btn:hover,
+.admin-edit-btn:hover,
+.admin-save-btn:hover {
+    background: linear-gradient(90deg, #ffbe0b 0%, #3a86ff 100%);
+    color: #22223b;
+}
+
+/* Cancel button */
+.admin-cancel-btn {
+    background: linear-gradient(90deg, #e0e7ef 0%, #bde0fe 100%);
+    color: #22223b;
+}
+
+.admin-cancel-btn:hover {
+    background: linear-gradient(90deg, #bde0fe 0%, #a2d2ff 100%);
+    color: #22223b;
+}
+
+/* Delete button */
+.admin-delete-btn {
+    background: linear-gradient(90deg, #f72585 0%, #bde0fe 100%);
+    color: #fff;
+}
+
+.admin-delete-btn:hover {
+    background: linear-gradient(90deg, #7209b7 0%, #bde0fe 100%);
+    color: #fff;
+}
+
+/* Centered modal for Add New Ministry */
+.add-ministry-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(34, 34, 59, 0.25); /* subtle overlay */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.add-ministry-modal .modal-content {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 32px #bde0fe;
+    padding: 32px 40px;
+    min-width: 320px;
+    max-width: 90vw;
+}
+
+
+
+
+/* Responsive container and form */
+.container, .feedback-form {
+    max-width: 600px;
+    margin: 24px auto;
+    padding: 16px;
+    width: 90%;
+    box-sizing: border-box;
+}
+
+/* Responsive navigation */
+.nav-horizontal {
+    flex-wrap: wrap;
+    font-size: 1em;
+}
+.nav-horizontal li {
+    margin: 0 6px;
+}
+
+/* Responsive form fields */
+.feedback-form input[type="text"],
+.feedback-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+/* Responsive social links */
+.social-links {
+    flex-wrap: wrap;
+    font-size: 1em;
+}
+
+/* Responsive adjustments for small screens */
+@media (max-width: 700px) {
+    .container, .feedback-form {
+        padding: 8px;
+        max-width: 98vw;
+    }
+    .nav-horizontal {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .nav-horizontal li {
+        margin: 6px 0;
+    }
+    .logo img {
+        max-width: 90vw;
+        height: auto;
+    }
+    h1, h2, h3 {
+        font-size: 1.3em;
+    }
+    .social-links .social-link {
+        display: block;
+        margin: 6px 0;
+    }
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}

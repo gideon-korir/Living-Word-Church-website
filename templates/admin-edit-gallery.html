@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Gallery</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    
+</head>
+<body>
+    <h1>Edit Gallery</h1>
+    <form id="upload-form" enctype="multipart/form-data" style="margin-bottom: 32px;">
+        <input type="file" name="image" accept="image/*" required>
+       <button class="admin-action-btn">upload image</button>
+    </form>
+    <div class="gallery-grid" id="gallery-list"></div>
+    <script>
+        async function loadGallery() {
+            const res = await fetch('/api/gallery');
+            const images = await res.json();
+            const grid = document.getElementById('gallery-list');
+            grid.innerHTML = '';
+            images.forEach(img => {
+                const div = document.createElement('div');
+                div.className = 'gallery-item';
+                div.innerHTML = `
+                    <img src="/gallery_images/${img.filename}" alt="Gallery Image">
+                    <button class="delete-btn" title="Delete" onclick="deleteImage('${img.filename}')">&times;</button>
+                `;
+                grid.appendChild(div);
+            });
+        }
+
+        document.getElementById('upload-form').onsubmit = async function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const res = await fetch('/api/gallery/upload', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await res.json();
+            alert(data.message || data.error);
+            if (res.ok) {
+                this.reset();
+                loadGallery();
+            }
+        };
+
+        async function deleteImage(filename) {
+            if (!confirm('Delete this image?')) return;
+            const res = await fetch('/api/gallery/' + filename, { method: 'DELETE' });
+            const data = await res.json();
+            alert(data.message || data.error);
+            loadGallery();
+        }
+
+        loadGallery();
+    </script>
+</body>
+</html>

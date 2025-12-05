@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Ministries</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    
+</head>
+<body>
+    <h1>Edit Ministries</h1>
+    <div>
+        <label for="ministry-select">Select Ministry:</label>
+        <select id="ministry-select"></select>
+        <button onclick="showAddMinistry()" class="admin-action-btn">Add New Ministry</button>
+    
+    </div>
+    <div id="ministry-editor" style="display:none;">
+        <div class="section">
+            <label>Name: <input type="text" id="name-input"></label>
+        </div>
+        <div class="section">
+            <label>Description: <input type="text" id="description-input"></label>
+        </div>
+        <div class="section">
+            <label>Theme: <input type="text" id="theme-input"></label>
+        </div>
+        <div class="section">
+            <h3>Projects</h3>
+            <ul id="projects-list"></ul>
+            <input type="text" id="project-title" placeholder="Project Title">
+            <input type="text" id="project-desc" placeholder="Project Description">
+            <button onclick="addProject()" class="admin-action-btn">Add Project</button>
+        </div>
+        <div class="section">
+            <h3>Photos</h3>
+            <div id="photos-list"></div>
+            <form id="photo-upload-form" enctype="multipart/form-data">
+                <input type="file" name="photo" accept="image/*" required>
+                <button type="submit" class="admin-action-btn">Upload Photo</button>
+            </form>
+        </div>
+        <div class="section">
+            <h3>Announcements</h3>
+            <ul id="announcements-list"></ul>
+            <input type="text" id="announcement-input" placeholder="Announcement">
+            <button onclick="addAnnouncement()" class="admin-action-btn">Add Announcement</button>
+        </div>
+        <button onclick="saveMinistry()" class="admin-action-btn">Save Changes</button>
+        <button onclick="deleteMinistry()" class="admin-delete-btn">Delete Ministry</button>
+    </div>
+    <div id="add-ministry-modal" class="modal" style="display:none;">
+        <h2>Add New Ministry</h2>
+        <input type="text" id="new-ministry-name" placeholder="Ministry Name"><br>
+        <input type="text" id="new-ministry-desc" placeholder="Description"><br>
+        <input type="text" id="new-ministry-theme" placeholder="Theme"><br>
+        <div>
+            <label>Projects:</label>
+            <div id="new-projects-list"></div>
+            <input type="text" id="new-project-title" placeholder="Project Title">
+            <input type="text" id="new-project-desc" placeholder="Project Description">
+            <button type="button" onclick="addNewProject()" class="admin-action-btn">Add Project</button>
+        </div>
+        <div>
+            <label>Announcements:</label>
+            <div id="new-announcements-list"></div>
+            <input type="text" id="new-announcement-input" placeholder="Announcement">
+            <button type="button" onclick="addNewAnnouncement()" class="admin-action-btn">Add Announcement</button>
+        </div>
+        <button onclick="createMinistry()" class="admin-action-btn">Create</button>
+        <button onclick="hideAddMinistry()" class="admin-delete-btn">Cancel</button>
+    </div>
+    <script>
+        // --- For Add Ministry Modal ---
+        let newProjects = [];
+        let newAnnouncements = [];
+
+        function addNewProject() {
+            const title = document.getElementById('new-project-title').value;
+            const description = document.getElementById('new-project-desc').value;
+            if (title && description) {
+                newProjects.push({title, description});
+                document.getElementById('new-project-title').value = '';
+                document.getElementById('new-project-desc').value = '';
+                renderNewProjects();
+            }
+        }
+        function renderNewProjects() {
+            const list = document.getElementById('new-projects-list');
+            list.innerHTML = '';
+            newProjects.forEach((p, i) => {
+                list.innerHTML += `<div>${p.title}: ${p.description} <button class="admin-delete-btn" onclick="removeNewProject(${i})">Remove</button></div>`;
+            });
+        }
+        function removeNewProject(idx) {
+            newProjects.splice(idx, 1);
+            renderNewProjects();
+        }
+
+        function addNewAnnouncement() {
+            const text = document.getElementById('new-announcement-input').value;
+            if (text) {
+                newAnnouncements.push(text);
+                document.getElementById('new-announcement-input').value = '';
+                renderNewAnnouncements();
+            }
+        }
+        function renderNewAnnouncements() {
+            const list = document.getElementById('new-announcements-list');
+            list.innerHTML = '';
+            newAnnouncements.forEach((a, i) => {
+                list.innerHTML += `<div>${a} <button class="admin-delete-btn" onclick="removeNewAnnouncement(${i})">Remove</button></div>`;
+            });
+        }
+        function removeNewAnnouncement(idx) {
+            newAnnouncements.splice(idx, 1);
+            renderNewAnnouncements();
+        }
+
+        async function createMinistry() {
+            const name = document.getElementById('new-ministry-name').value;
+            const description = document.getElementById('new-ministry-desc').value;
+            const theme = document.getElementById('new-ministry-theme').value;
+            const projects = newProjects;
+            const announcements = newAnnouncements;
+            const res = await fetch('/api/ministries', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, description, theme, projects, photos: [], announcements })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                alert("Ministry added!");
+                hideAddMinistry();
+                loadMinistries();
+                newProjects = [];
+                newAnnouncements = [];
+                renderNewProjects();
+                renderNewAnnouncements();
+            } else {
+                alert(data.error || "Failed to add ministry.");
+            }
+        }
+        function showAddMinistry() {
+            document.getElementById('add-ministry-modal').style.display = 'block';
+        }
+        function hideAddMinistry() {
+            document.getElementById('add-ministry-modal').style.display = 'none';
+            document.getElementById('new-ministry-name').value = '';
+            document.getElementById('new-ministry-desc').value = '';
+            document.getElementById('new-ministry-theme').value = '';
+            newProjects = [];
+            newAnnouncements = [];
+            renderNewProjects();
+            renderNewAnnouncements();
+        }
+
+        // --- For Editing Existing Ministries ---
+        let currentMinistryId = null;
+        let editProjects = [];
+        let editAnnouncements = [];
+        let editPhotos = [];
+
+        async function loadMinistries() {
+            const res = await fetch('/api/ministries');
+            const ministries = await res.json();
+            const select = document.getElementById('ministry-select');
+            select.innerHTML = '';
+            ministries.forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m._id;
+                opt.textContent = m.name;
+                select.appendChild(opt);
+            });
+            if (ministries.length > 0) {
+                select.value = ministries[0]._id;
+                loadMinistryDetails(ministries[0]._id);
+                document.getElementById('ministry-editor').style.display = '';
+            } else {
+                document.getElementById('ministry-editor').style.display = 'none';
+            }
+            select.onchange = function() {
+                loadMinistryDetails(this.value);
+            };
+        }
+
+        async function loadMinistryDetails(id) {
+            currentMinistryId = id;
+            const res = await fetch('/api/ministries/' + id);
+            const m = await res.json();
+            document.getElementById('name-input').value = m.name || '';
+            document.getElementById('description-input').value = m.description || '';
+            document.getElementById('theme-input').value = m.theme || '';
+            editProjects = m.projects || [];
+            editAnnouncements = m.announcements || [];
+            editPhotos = m.photos || [];
+            renderEditProjects();
+            renderEditAnnouncements();
+            renderEditPhotos();
+        }
+
+        function addProject() {
+            const title = document.getElementById('project-title').value;
+            const description = document.getElementById('project-desc').value;
+            if (title && description) {
+                editProjects.push({title, description});
+                document.getElementById('project-title').value = '';
+                document.getElementById('project-desc').value = '';
+                renderEditProjects();
+            }
+        }
+        function renderEditProjects() {
+            const list = document.getElementById('projects-list');
+            list.innerHTML = '';
+            editProjects.forEach((p, i) => {
+                list.innerHTML += `<li>${p.title}: ${p.description} <button class="admin-delete-btn" onclick="removeProject(${i})">Remove</button></li>`;
+            });
+        }
+        function removeProject(idx) {
+            editProjects.splice(idx, 1);
+            renderEditProjects();
+        }
+
+        function addAnnouncement() {
+            const text = document.getElementById('announcement-input').value;
+            if (text) {
+                editAnnouncements.push(text);
+                document.getElementById('announcement-input').value = '';
+                renderEditAnnouncements();
+            }
+        }
+        function renderEditAnnouncements() {
+            const list = document.getElementById('announcements-list');
+            list.innerHTML = '';
+            editAnnouncements.forEach((a, i) => {
+                list.innerHTML += `<li>${a} <button class="admin-delete-btn" onclick="removeAnnouncement(${i})">Remove</button></li>`;
+            });
+        }
+        function removeAnnouncement(idx) {
+            editAnnouncements.splice(idx, 1);
+            renderEditAnnouncements();
+        }
+
+        function renderEditPhotos() {
+    const list = document.getElementById('photos-list');
+    list.innerHTML = '';
+    editPhotos.forEach((filename, i) => {
+        list.innerHTML += `
+            <div style="display:inline-block;position:relative;margin:4px;">
+                <img src="/ministry_photos/${filename}" class="photo-thumb" alt="Photo">
+                <button class="delete-btn" style="position:absolute;top:0;right:0;" onclick="deletePhoto('${filename}')">&times;</button>
+            </div>
+        `;
+    });
+}
+
+        async function deletePhoto(filename) {
+            if (!confirm('Delete this photo?')) return;
+            await fetch(`/api/ministries/${currentMinistryId}/photos/${filename}`, { method: 'DELETE' });
+            editPhotos = editPhotos.filter(f => f !== filename);
+            renderEditPhotos();
+        }
+
+        document.getElementById('photo-upload-form').onsubmit = async function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const res = await fetch(`/api/ministries/${currentMinistryId}/photos`, {
+                method: 'POST',
+                body: formData
+            });
+            const data = await res.json();
+            if (res.ok) {
+                editPhotos.push(data.filename);
+                renderEditPhotos();
+                this.reset();
+            } else {
+                alert(data.error || "Failed to upload photo.");
+            }
+        };
+
+        async function saveMinistry() {
+            const name = document.getElementById('name-input').value;
+            const description = document.getElementById('description-input').value;
+            const theme = document.getElementById('theme-input').value;
+            const projects = editProjects;
+            const announcements = editAnnouncements;
+            const photos = editPhotos;
+            const res = await fetch('/api/ministries/' + currentMinistryId, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, description, theme, projects, photos, announcements })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                alert("Ministry updated!");
+                loadMinistries();
+            } else {
+                alert(data.error || "Failed to update ministry.");
+            }
+        }
+
+        async function deleteMinistry() {
+            if (!confirm('Delete this ministry?')) return;
+            const res = await fetch('/api/ministries/' + currentMinistryId, { method: 'DELETE' });
+            const data = await res.json();
+            if (res.ok) {
+                alert("Ministry deleted!");
+                loadMinistries();
+            } else {
+                alert(data.error || "Failed to delete ministry.");
+            }
+        }
+
+        window.onload = loadMinistries;
+    </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit church Services</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    
+</head>
+<body>
+    <h1>Edit  church Services</h1>
+    <form id="add-service-form" style="margin-bottom:32px;">
+        <input type="text" name="title" placeholder="Title" required>
+        <input type="text" name="description" placeholder="Description" required>
+        <input type="date" name="date" required>
+        <input type="time" name="time" required>
+        <input type="text" name="venue" placeholder="Venue" required>
+        <button class="admin-action-btn" type="submit">Add Service</button>
+    </form>
+    <div id="services-list"></div>
+    <script>
+        async function loadServices() {
+            const res = await fetch('/api/services');
+            const services = await res.json();
+            const list = document.getElementById('services-list');
+            list.innerHTML = '';
+            services.forEach(s => {
+                const div = document.createElement('div');
+                div.className = 'service-card';
+                div.innerHTML = `
+                    <h3>${s.title}</h3>
+                    <p><strong>Description:</strong> ${s.description}</p>
+                    <p><strong>Date:</strong> ${s.date} <strong>Time:</strong> ${s.time}</p>
+                    <p><strong>Venue:</strong> ${s.venue}</p>
+                    <button class="admin-delete-btn" onclick="deleteService('${s._id}')">Delete</button>
+                `;
+                list.appendChild(div);
+            });
+        }
+        document.getElementById('add-service-form').onsubmit = async function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            const res = await fetch('/api/services', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            if (res.ok) {
+                this.reset();
+                loadServices();
+            } else {
+                alert('Failed to add service.');
+            }
+        };
+        async function deleteService(id) {
+            if (!confirm('Delete this service?')) return;
+            const res = await fetch('/api/services/' + id, { method: 'DELETE' });
+            if (res.ok) loadServices();
+            else alert('Failed to delete service.');
+        }
+        loadServices();
+    </script>
+</body>
+</html>

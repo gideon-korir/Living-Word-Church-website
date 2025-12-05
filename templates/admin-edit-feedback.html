@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Feedback</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    
+</head>
+<body>
+    <div class="feedback-container">
+        <h1>Feedback Submissions</h1>
+        <ul class="feedback-list" id="feedback-list">
+            <!-- Feedback will be loaded here -->
+        </ul>
+    </div>
+    <script>
+        async function loadFeedback() {
+            const res = await fetch('/api/feedback');
+            const feedbacks = await res.json();
+            const list = document.getElementById('feedback-list');
+            list.innerHTML = '';
+            if (feedbacks.length === 0) {
+                list.innerHTML = '<li style="text-align:center;color:#888;">No feedback yet.</li>';
+                return;
+            }
+            feedbacks.forEach(fb => {
+                const item = document.createElement('li');
+                item.className = 'feedback-item';
+                item.innerHTML = `
+                    <div class="feedback-header">
+                        <span class="feedback-name">${fb.name || 'Anonymous'}</span>
+                        <span class="feedback-date">${fb.timestamp}</span>
+                    </div>
+                    <div class="feedback-message">${fb.message}</div>
+                `;
+                list.appendChild(item);
+            });
+        }
+        loadFeedback();
+    </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "living-word-agc-donholm",
+  "version": "1.0.0",
+  "description": "Official website for Living Word AGC Donholm church.",
+  "main": "index.js",
+  "scripts": {
+    "start": "live-server public",
+    "build": "echo 'Build process not defined yet.'"
+  },
+  "keywords": [
+    "church",
+    "community",
+    "events",
+    "ministries"
+  ],
+  "author": "Living Word AGC Donholm",
+  "license": "MIT",
+  "dependencies": {
+    "live-server": "^1.2.1"
+  }
+}
